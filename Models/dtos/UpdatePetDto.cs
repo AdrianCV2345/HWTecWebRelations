@@ -9,3 +9,4 @@ public record UpdatePetDto
     public string? Sex { get; init; } 
     public decimal? WeightKg { get; init; }
 }
+
