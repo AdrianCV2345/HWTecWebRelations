@@ -19,13 +19,14 @@ namespace FirstExam.Data
                 b.HasKey(x => x.Id);
                 b.Property(x => x.Email).IsRequired();
                 b.Property(x => x.FullName).IsRequired().HasMaxLength(200); ;
-                b.Property(x => x.Phone).IsRequired().HasMaxLength(100); ;
+                b.Property(x => x.Phone).IsRequired().HasMaxLength(7); ;
                 b.Property(x => x.Active);
 
-                b.HasOne(o => o.Pet)
-                    .WithOne(p => p.Owner)
-                    .HasForeignKey<Pet>(p => p.OwnerId)
-                    .OnDelete(DeleteBehavior.Restrict);
+
+                b.HasMany(p => p.Pets)
+                    .WithOne(a => a.Owner)
+                    .HasForeignKey(a => a.OwnerId);
+
             });
             modelBuilder.Entity<Pet>(b =>
             {
@@ -42,6 +43,11 @@ namespace FirstExam.Data
                     .WithOne(a => a.Pet)
                     .HasForeignKey(a => a.PetId)
                     .OnDelete(DeleteBehavior.Cascade);
+
+                b.HasOne(a => a.Owner)
+                    .WithMany(o => o.Pets)
+                    .HasForeignKey(a => a.OwnerId)
+                    .OnDelete(DeleteBehavior.Restrict);
             });
 
             modelBuilder.Entity<Appointment>(b =>
