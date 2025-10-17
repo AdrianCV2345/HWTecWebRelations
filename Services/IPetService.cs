@@ -1,4 +1,6 @@
-﻿namespace FirstExam.Services
+﻿using FirstExam.Models;
+
+namespace FirstExam.Services
 {
     public interface IPetService
     {

@@ -1,4 +1,5 @@
-﻿using FirstExam.Repositories;
+﻿using FirstExam.Models;
+using FirstExam.Repositories;
 using Microsoft.JSInterop.Infrastructure;
 
 namespace FirstExam.Services
@@ -7,6 +8,7 @@ namespace FirstExam.Services
     {
         private readonly IPetRepository _pets;
         private readonly IOwnerRepository _owners;
+
 
         public PetService(IPetRepository pets, IOwnerRepository owners)
         {
