@@ -1,5 +1,6 @@
 ﻿using FirstExam.Models;
 using System.ComponentModel.DataAnnotations;
+namespace FirstExam.Models { 
 public class Pet
 {
     [Required]
@@ -17,14 +18,17 @@ public class Pet
     [Range(0,500)]
     public decimal? WeightKg { get; set; }
 
-    [Required]
-    public Guid OwnerId { get; set; } = Guid.NewGuid();
+
+    public Guid OwnerId { get; set; } 
 
     public Owner Owner { get; set; } = default!;
     public ICollection<Appointment> Appointments { get; set; } = new List<Appointment>();
+
 }
 
 public record PetDto
 {
     public string Name { get; init; } = string.Empty;
 }
+
+};
