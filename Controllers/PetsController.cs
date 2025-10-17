@@ -5,6 +5,7 @@ using System.Runtime.CompilerServices;
 using static System.Runtime.InteropServices.JavaScript.JSType;
 using FirstExam.Services;
 using System.Threading.Tasks;
+using FirstExam.Models;
 
 namespace FirstExam.Controllers
 {

@@ -1,4 +1,6 @@
-﻿namespace FirstExam.Repositories
+﻿using FirstExam.Models;
+
+namespace FirstExam.Repositories
 {
     public interface IPetRepository
     {
